@@ -188,25 +188,34 @@
 
 <div id="site-nav">
 <!-- NAV:START (do not hand-edit below — edit _build/nav-fragment.html and run _build/apply-nav.py) -->
-    <!-- Mobile Menu Overlay -->
-    <div id="mobileMenu" class="fixed inset-0 z-[60] bg-navy-dark/95 backdrop-blur-xl hidden flex-col items-center justify-center space-y-6 text-xl font-medium uppercase tracking-widest xl:hidden animate-fade-in">
-        <button id="closeMenuBtn" class="absolute top-6 right-6 text-white p-2" aria-label="Close Menu">
-            <i data-lucide="x" class="w-8 h-8"></i>
-        </button>
-        <a href="/#services" class="mobile-nav-link hover:text-gold-400 transition">Services Overview</a>
-        <div class="flex flex-col items-center space-y-3 text-sm normal-case tracking-normal text-slate-400 py-2 border-y border-slate-800 w-3/4">
-            <a href="/services/managed-it.html" class="mobile-nav-link hover:text-gold-400 transition">Managed IT Support</a>
-            <a href="/services/cybersecurity.html" class="mobile-nav-link hover:text-gold-400 transition">Cybersecurity & Compliance</a>
-            <a href="/services/backup-disaster-recovery.html" class="mobile-nav-link hover:text-gold-400 transition">Backup & Disaster Recovery</a>
-            <a href="/services/cloud-infrastructure.html" class="mobile-nav-link hover:text-gold-400 transition">Cloud & Modern Workplace</a>
+    <!-- Mobile Menu Overlay (solid background, scrolls on short screens) -->
+    <div id="mobileMenu" class="fixed inset-0 z-[60] bg-navy-dark hidden flex-col xl:hidden animate-fade-in" style="overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;" role="dialog" aria-modal="true" aria-label="Site menu">
+        <div class="bg-navy-dark border-b border-slate-800" style="position: sticky; top: 0; flex-shrink: 0; z-index: 1;">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <a href="/#top" class="mobile-nav-link flex items-center shrink-0">
+                    <img src="/images/logo-horizontal-dark.svg" alt="Four Eleven Systems" class="h-14 w-auto nav-logo">
+                </a>
+                <button id="closeMenuBtn" type="button" class="text-white p-2 focus:outline-none" aria-label="Close menu">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
         </div>
-        <a href="/about.html" class="mobile-nav-link hover:text-gold-400 transition">About Us</a>
-        <a href="/blog/index.html" class="mobile-nav-link hover:text-gold-400 transition">Blog</a>
-        <a href="/#service-area" class="mobile-nav-link hover:text-gold-400 transition">Service Area</a>
-        <a href="/#advantage" class="mobile-nav-link hover:text-gold-400 transition">Advantage</a>
-        <a href="/#tech" class="mobile-nav-link hover:text-gold-400 transition">Technologies</a>
+        <div class="flex flex-col items-center space-y-6 text-xl font-medium uppercase tracking-widest" style="margin: auto 0; padding: 2.5rem 1.5rem; text-align: center;">
+            <a href="/#services" class="mobile-nav-link hover:text-gold-400 transition">Services Overview</a>
+            <div class="flex flex-col items-center space-y-3 text-sm normal-case tracking-normal text-slate-400 py-2 border-y border-slate-800 w-3/4">
+                <a href="/services/managed-it.html" class="mobile-nav-link hover:text-gold-400 transition">Managed IT Support</a>
+                <a href="/services/cybersecurity.html" class="mobile-nav-link hover:text-gold-400 transition">Cybersecurity & Compliance</a>
+                <a href="/services/backup-disaster-recovery.html" class="mobile-nav-link hover:text-gold-400 transition">Backup & Disaster Recovery</a>
+                <a href="/services/cloud-infrastructure.html" class="mobile-nav-link hover:text-gold-400 transition">Cloud & Modern Workplace</a>
+            </div>
+            <a href="/about.html" class="mobile-nav-link hover:text-gold-400 transition">About Us</a>
+            <a href="/blog/index.html" class="mobile-nav-link hover:text-gold-400 transition">Blog</a>
+            <a href="/#service-area" class="mobile-nav-link hover:text-gold-400 transition">Service Area</a>
+            <a href="/#advantage" class="mobile-nav-link hover:text-gold-400 transition">Advantage</a>
+            <a href="/#tech" class="mobile-nav-link hover:text-gold-400 transition">Technologies</a>
 
-        <a href="/#contact" class="mobile-nav-link px-8 py-4 bg-gold-400 text-ink rounded-lg hover:bg-gold-300 transition font-bold">Get Started</a>
+            <a href="/#contact" class="mobile-nav-link px-8 py-4 bg-gold-400 text-ink rounded-lg hover:bg-gold-300 transition font-bold">Get Started</a>
+        </div>
     </div>
 
     <!-- Navigation Bar -->
@@ -240,7 +249,7 @@
             </div>
 
             <!-- Mobile Menu Toggle Button -->
-            <button id="mobileMenuBtn" class="xl:hidden text-white p-2 focus:outline-none" aria-label="Toggle Menu">
+            <button id="mobileMenuBtn" type="button" class="xl:hidden text-white p-2 focus:outline-none" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
@@ -408,18 +417,6 @@
 
     <script>
         lucide.createIcons();
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const closeMenuBtn = document.getElementById('closeMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const toggleMenu = () => {
-            if (mobileMenu) {
-                mobileMenu.classList.toggle('hidden');
-                mobileMenu.classList.toggle('active');
-                document.body.classList.toggle('overflow-hidden');
-            }
-        };
-        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMenu);
-        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMenu);
     </script>
 </body>
 </html>

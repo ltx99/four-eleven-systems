@@ -11,31 +11,48 @@ document.addEventListener("DOMContentLoaded", () => {
         window.lucide.createIcons();
     }
 
-    // Bind Mobile Menu Interactions
+    // Mobile menu: open/close, Escape to close, focus handling
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const closeMenuBtn = document.getElementById("closeMenuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
-    const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+    if (!mobileMenu || mobileMenu.dataset.bound) return;
+    mobileMenu.dataset.bound = "1";
 
-    const toggleMenu = () => {
-        if (mobileMenu) {
-            mobileMenu.classList.toggle("hidden");
-            mobileMenu.classList.toggle("flex");
-            document.body.classList.toggle("overflow-hidden");
+    const isOpen = () => !mobileMenu.classList.contains("hidden");
+
+    const openMenu = () => {
+        mobileMenu.classList.remove("hidden");
+        mobileMenu.classList.add("flex");
+        mobileMenu.scrollTop = 0;
+        document.body.classList.add("overflow-hidden");
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "true");
+        if (closeMenuBtn) closeMenuBtn.focus();
+    };
+
+    const closeMenu = (returnFocus) => {
+        mobileMenu.classList.add("hidden");
+        mobileMenu.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+        if (mobileMenuBtn) {
+            mobileMenuBtn.setAttribute("aria-expanded", "false");
+            if (returnFocus) mobileMenuBtn.focus();
         }
     };
 
-    if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", toggleMenu);
-    if (closeMenuBtn) closeMenuBtn.addEventListener("click", toggleMenu);
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", () => (isOpen() ? closeMenu(true) : openMenu()));
+    if (closeMenuBtn) closeMenuBtn.addEventListener("click", () => closeMenu(true));
 
-    mobileLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            if (mobileMenu) {
-                mobileMenu.classList.add("hidden");
-                mobileMenu.classList.remove("flex");
-                document.body.classList.remove("overflow-hidden");
-            }
-        });
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => closeMenu(false));
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && isOpen()) closeMenu(true);
+    });
+
+    // If the screen gets wide enough for the desktop nav, drop the open menu
+    window.addEventListener("resize", () => {
+        if (isOpen() && window.innerWidth >= 1280) closeMenu(false);
     });
 });
 /* Scroll fade-in for sections (skipped when the visitor prefers reduced motion) */
