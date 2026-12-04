@@ -74,7 +74,7 @@
 
     <link rel="stylesheet" href="/css/tailwind.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@1.47.0" integrity="sha384-v15JX+vZHMR3T6LQR9N6e6wIKrKOdNTbdj8j+e5irqq3L9gCauJz2vGlUzomWyUp" crossorigin="anonymous"></script>
+    <script src="/js/lucide.min.js"></script>
     
     <!-- Centralized Navigation Component -->
     <script src="/js/nav.js" defer></script>
@@ -576,14 +576,14 @@
             <p class="text-ink-muted text-sm font-mono mb-12 uppercase tracking-widest">Technology We Support</p>
             
             <div class="flex flex-wrap items-center justify-center gap-12 py-4">
-                <div class="tech-item"><img src="https://cdn.simpleicons.org/apple" alt="Apple" title="Apple" loading="lazy" class="tech-logo"><span class="tech-item-label">Apple</span></div>
+                <div class="tech-item"><img src="/images/tech/apple.svg" alt="Apple" title="Apple" loading="lazy" class="tech-logo"><span class="tech-item-label">Apple</span></div>
                 <div class="tech-item"><span class="tech-logo-text" title="Microsoft 365">Microsoft 365</span><span class="tech-item-label">Microsoft 365</span></div>
-                <div class="tech-item"><img src="https://cdn.simpleicons.org/dell" alt="Dell" title="Dell" loading="lazy" class="tech-logo"><span class="tech-item-label">Dell</span></div>
-                <div class="tech-item"><img src="https://cdn.simpleicons.org/gmail" alt="Google Workspace" title="Google Workspace" loading="lazy" class="tech-logo"><span class="tech-item-label">Google Workspace</span></div>
-                <div class="tech-item"><img src="https://cdn.simpleicons.org/hp" alt="HP" title="HP" loading="lazy" class="tech-logo"><span class="tech-item-label">HP</span></div>
-                <div class="tech-item"><img src="https://cdn.simpleicons.org/lenovo" alt="Lenovo" title="Lenovo" loading="lazy" class="tech-logo"><span class="tech-item-label">Lenovo</span></div>
-                <div class="tech-item"><img src="https://cdn.simpleicons.org/ubiquiti" alt="Ubiquiti" title="Ubiquiti" loading="lazy" class="tech-logo"><span class="tech-item-label">Ubiquiti</span></div>
-                <div class="tech-item"><img src="https://cdn.simpleicons.org/synology" alt="Synology" title="Synology" loading="lazy" class="tech-logo"><span class="tech-item-label">Synology</span></div>
+                <div class="tech-item"><img src="/images/tech/dell.svg" alt="Dell" title="Dell" loading="lazy" class="tech-logo"><span class="tech-item-label">Dell</span></div>
+                <div class="tech-item"><img src="/images/tech/gmail.svg" alt="Google Workspace" title="Google Workspace" loading="lazy" class="tech-logo"><span class="tech-item-label">Google Workspace</span></div>
+                <div class="tech-item"><img src="/images/tech/hp.svg" alt="HP" title="HP" loading="lazy" class="tech-logo"><span class="tech-item-label">HP</span></div>
+                <div class="tech-item"><img src="/images/tech/lenovo.svg" alt="Lenovo" title="Lenovo" loading="lazy" class="tech-logo"><span class="tech-item-label">Lenovo</span></div>
+                <div class="tech-item"><img src="/images/tech/ubiquiti.svg" alt="Ubiquiti" title="Ubiquiti" loading="lazy" class="tech-logo"><span class="tech-item-label">Ubiquiti</span></div>
+                <div class="tech-item"><img src="/images/tech/synology.svg" alt="Synology" title="Synology" loading="lazy" class="tech-logo"><span class="tech-item-label">Synology</span></div>
             </div>
         </div>
     </section>
@@ -772,7 +772,7 @@
                             <!-- Floating Bottom Overlay Summary -->
                             <div class="absolute bottom-3 left-3 right-3 bg-navy-dark/90 backdrop-blur-md border border-slate-800 rounded-lg px-4 py-2 flex items-center justify-between text-xs">
                                 <div class="flex items-center space-x-2">
-                                    <span class="w-2 h-2 rounded-full bg-accent"></span>
+                                    <span class="w-2 h-2 rounded-full bg-gold-400"></span>
                                     <span id="activeLocationDetails" class="text-slate-300 font-medium">Primary Hub: Williamson & Travis Counties</span>
                                 </div>
                                 <span id="activeCoordinates" class="font-mono text-slate-500 hidden sm:inline">30.5788° N, 97.8531° W</span>
@@ -790,11 +790,11 @@
     <section id="founder" class="py-20 bg-light-gray border-light-t">
         <div class="max-w-4xl mx-auto px-6">
             <div class="glass-card p-8 md:p-10 rounded-2xl">
-                <div class="flex items-start">
-                    <div class="w-12 h-12 rounded-lg bg-gold-400/20 text-gold-400 flex items-center justify-center mr-5 flex-shrink-0">
+                <div class="flex flex-col sm:flex-row items-start">
+                    <div class="founder-icon w-12 h-12 rounded-lg bg-gold-400/20 text-gold-400 flex items-center justify-center mr-5 flex-shrink-0">
                         <i data-lucide="user" class="w-6 h-6"></i>
                     </div>
-                    <div>
+                    <div class="min-w-0 break-words">
                         <h3 class="text-xl font-bold text-white mb-3">Who You'll Actually Be Working With</h3>
                         <p class="text-slate-400 leading-relaxed mb-4">
                             Four Eleven Systems is run by Lance, who spent over 15 years in enterprise data protection and infrastructure at companies including Dell, Commvault, Cohesity, and Pure Storage before starting Four Eleven Systems. He holds a BS in Electrical Engineering/Technology from Texas Tech University and is a multi-year VMware vExpert.
@@ -820,23 +820,23 @@
                     
                     <div class="space-y-6">
                         <!-- Obfuscated Anti-Scrape Email Graphic -->
-                        <div class="flex items-center space-x-4">
-                            <div onclick="handleEmailClick()" class="w-10 h-10 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-400 cursor-pointer hover:bg-gold-400/30 transition">
+                        <button type="button" onclick="handleEmailClick()" class="flex items-center space-x-4 group text-left cursor-pointer w-full" title="Click to send email" aria-label="Send us an email">
+                            <span class="w-10 h-10 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-400 group-hover:bg-gold-400/30 transition shrink-0" aria-hidden="true">
                                 <i data-lucide="mail" class="w-5 h-5"></i>
-                            </div>
-                            <div onclick="handleEmailClick()" class="protected-contact flex items-center" title="Click to send email">
-                                <svg width="270" height="24" viewBox="0 0 270 24" xmlns="http://www.w3.org/2000/svg">
+                            </span>
+                            <span class="protected-contact flex items-center min-w-0" aria-hidden="true">
+                                <svg width="270" height="24" viewBox="0 0 270 24" style="max-width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg">
                                     <text id="emailText" x="0" y="17" fill="#D5D9D4" font-family="'Inter', sans-serif" font-size="16" font-weight="500"></text>
                                 </svg>
-                            </div>
-                        </div>
+                            </span>
+                        </button>
 
                         <!-- Phone number: public already (schema + Google Business Profile), so it's a real tel: link -->
                         <a href="tel:+17378434456" onclick="handlePhoneClick()" class="flex items-center space-x-4 group" title="Call Four Eleven Systems">
                             <div class="w-10 h-10 rounded-full bg-gold-400/20 flex items-center justify-center text-gold-400 group-hover:bg-gold-400/30 transition">
                                 <i data-lucide="phone" class="w-5 h-5"></i>
                             </div>
-                            <span class="flex items-center text-white font-semibold text-base">(737) 843-4456</span>
+                            <span class="flex items-center text-white font-semibold text-base whitespace-nowrap">(737) 843-4456</span>
                         </a>
                     </div>
                 </div>
@@ -907,7 +907,7 @@
             </a>
             <p class="text-xs uppercase tracking-widest text-gold-400/80 mb-3">Straightforward IT for Small Business</p>
             <p class="text-slate-500 text-sm">© 2026 Four Eleven Systems LLC. All rights reserved.</p>
-            <nav class="flex justify-center space-x-6 mt-6 text-slate-500 text-xs uppercase tracking-widest">
+            <nav class="flex flex-wrap justify-center mt-6 text-slate-500 text-xs uppercase tracking-widest" style="gap: 0.75rem 1.5rem;">
                 <a href="https://maps.google.com/?cid=3796654899728026703" target="_blank" rel="noopener" class="hover:text-gold-400 transition">Google Business Profile</a>
                 <a href="/privacy.html" class="hover:text-gold-400 transition">Privacy Policy</a>
                 <a href="/terms.html" class="hover:text-gold-400 transition">Terms of Service</a>

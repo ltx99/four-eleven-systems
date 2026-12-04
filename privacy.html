@@ -43,7 +43,7 @@
 
     <link rel="stylesheet" href="/css/tailwind.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@1.47.0" integrity="sha384-v15JX+vZHMR3T6LQR9N6e6wIKrKOdNTbdj8j+e5irqq3L9gCauJz2vGlUzomWyUp" crossorigin="anonymous"></script>
+    <script src="/js/lucide.min.js"></script>
     <style>
         body { font-family: 'Inter', Verdana, 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
         .bg-navy-dark { background-color: #101211; }
@@ -168,6 +168,13 @@
                         <li>Spam protection: The form uses Cloudflare Turnstile to check that a real person is submitting it. Turnstile looks at basic information about your browser and connection to do this. Cloudflare's handling of that information is covered by the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="text-gold-400 underline hover:text-gold-300">Cloudflare Privacy Policy</a>.</li>
                         <li>Rate limiting: We keep your IP address for up to one hour after you submit the form so we can limit repeat submissions. It is then deleted automatically.</li>
                     </ul>
+                    <p class="mt-4 mb-3">When you browse our website, we use two analytics tools to see how the site is used:</p>
+                    <ul class="list-disc pl-6 space-y-1 text-slate-400">
+                        <li>Google Analytics: Records the pages you visit, how you arrived, your general location, and your browser and device type. It also logs clicks on our email and phone links, and form submissions along with the service option you picked. It does not receive your name, email, phone number, or message. Google Analytics uses cookies to tell repeat visits apart. Google's handling of this data is covered by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-gold-400 underline hover:text-gold-300">Google Privacy Policy</a>, and you can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener" class="text-gold-400 underline hover:text-gold-300">Google Analytics opt-out browser add-on</a>.</li>
+                        <li>Umami: Counts page views and visitors in aggregate. It does not use cookies or identify individual visitors. See the <a href="https://umami.is/privacy" target="_blank" rel="noopener" class="text-gold-400 underline hover:text-gold-300">Umami Privacy Policy</a>.</li>
+                        <li>Web fonts: Some text styles load from Google Fonts, which receives your IP address and browser details when the font is requested.</li>
+                    </ul>
+                    <p class="mt-4">We use this information only to understand which pages are useful and to improve the site. We do not use it for advertising.</p>
                 </section>
 
                 <section class="glass-card p-6 sm:p-8 rounded-2xl">
@@ -245,7 +252,7 @@
             </a>
             <p class="text-xs uppercase tracking-widest text-gold-400/80 mb-3">Straightforward IT for Small Business</p>
             <p class="text-slate-500 text-sm">© 2026 Four Eleven Systems LLC. All rights reserved.</p>
-            <nav class="flex justify-center space-x-6 mt-6 text-slate-500 text-xs uppercase tracking-widest">
+            <nav class="flex flex-wrap justify-center mt-6 text-slate-500 text-xs uppercase tracking-widest" style="gap: 0.75rem 1.5rem;">
                 <a href="/about.html" class="hover:text-gold-400 transition">About Us</a>
                 <a href="https://maps.google.com/?cid=3796654899728026703" target="_blank" rel="noopener" class="hover:text-gold-400 transition">Google Business Profile</a>
                 <a href="/privacy.html" class="text-gold-400">Privacy Policy</a>

@@ -26,6 +26,7 @@ PAGES = [
     "about.html",
     "terms.html",
     "privacy.html",
+    "404.html",
     "blog/index.html",
     "blog/signs-youve-outgrown-break-fix-it.html",
     "blog/managed-it-cost-small-business.html",
