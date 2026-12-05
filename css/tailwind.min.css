@@ -1734,3 +1734,11 @@ footer nav a { display: inline-block; padding: 0.75rem 0.25rem; }
   .hero-home .hero-intro { margin-bottom: 2rem; }
 }
 @media (width >= 40rem) { .sm\:text-lg { font-size: var(--text-lg); line-height: var(--tw-leading, var(--text-lg--line-height)); } }
+/* Visitors who set "reduce motion" get no decorative animation or hover movement */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in, .animate-pulse, .scroll-track { animation: none !important; }
+  .light-card, .glass-card, .tech-logo, .tech-logo-text, .founder-panel, .svc-card { transition: none !important; }
+  .light-card:hover, .glass-card:hover, .tech-logo:hover, .tech-logo-text:hover, .svc-card:hover { transform: none !important; }
+  html { scroll-behavior: auto !important; }
+  body { scroll-behavior: auto !important; }
+}
