@@ -330,6 +330,8 @@
     <!-- Single Injected Navigation Container -->
     <div id="site-nav">
 <!-- NAV:START (do not hand-edit below — edit _build/nav-fragment.html and run _build/apply-nav.py) -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
     <!-- Mobile Menu Overlay (solid background, scrolls on short screens) -->
     <div id="mobileMenu" class="fixed inset-0 z-[60] bg-navy-dark hidden flex-col xl:hidden animate-fade-in" style="overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;" role="dialog" aria-modal="true" aria-label="Site menu">
         <div class="bg-navy-dark border-b border-slate-800" style="position: sticky; top: 0; flex-shrink: 0; z-index: 1;">
@@ -361,7 +363,7 @@
     </div>
 
     <!-- Navigation Bar -->
-    <nav class="fixed w-full z-50 bg-navy-dark border-b border-slate-800">
+    <nav class="fixed w-full z-50 bg-navy-dark border-b border-slate-800" aria-label="Main">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="/#top" class="flex items-center space-x-2 group transition-opacity hover:opacity-90 shrink-0">
                 <img src="/images/logo-horizontal-dark.svg" alt="Four Eleven Systems" class="h-14 w-auto nav-logo">
@@ -369,12 +371,12 @@
             
             <div class="hidden xl:flex items-center space-x-6 whitespace-nowrap text-sm font-medium uppercase tracking-wider">
                 <!-- Services Dropdown -->
-                <div class="relative group py-2">
-                    <button class="flex items-center space-x-1 hover:text-gold-400 transition focus:outline-none uppercase tracking-widest">
+                <div class="relative group py-2 nav-dropdown">
+                    <button id="servicesMenuBtn" type="button" class="flex items-center space-x-1 hover:text-gold-400 transition uppercase tracking-widest" aria-expanded="false" aria-controls="servicesMenu">
                         <span>Services</span>
                         <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
                     </button>
-                    <div class="absolute left-0 mt-2 w-64 rounded-xl bg-navy-light border border-slate-700 p-2 hidden group-hover:block transition shadow-2xl normal-case tracking-normal">
+                    <div id="servicesMenu" class="nav-dropdown-menu absolute left-0 mt-2 w-64 rounded-xl bg-navy-light border border-slate-700 p-2 hidden group-hover:block transition shadow-2xl normal-case tracking-normal">
                         <a href="/services/managed-it.html" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-gold-400 rounded-lg transition">Managed IT Support</a>
                         <a href="/services/cybersecurity.html" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-gold-400 rounded-lg transition">Cybersecurity & Compliance</a>
                         <a href="/services/backup-disaster-recovery.html" class="block px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-gold-400 rounded-lg transition">Backup & Disaster Recovery</a>
@@ -398,14 +400,15 @@
     </nav>
 <!-- NAV:END -->
 </div>
+    <main id="main" tabindex="-1">
 
     <!-- Hero Section -->
     <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 hero-gradient overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 relative z-10">
             <div class="max-w-3xl animate-fade-in">
-                <h2 class="text-gold-400 font-mono mb-4 flex items-center">
+                <p class="text-gold-400 font-mono mb-4 flex items-center">
                     <span class="mr-2">//</span> Straightforward IT for Small Business
-                </h2>
+                </p>
                 <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
                     Enterprise IT. <br>
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 to-gold-400">Small Business Scale.</span>
@@ -518,6 +521,39 @@
         </div>
     </section>
 
+
+    <!-- Founder Section -->
+    <section id="founder" class="pb-24 bg-light">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="founder-panel rounded-2xl p-8 md:p-12">
+                <div class="founder-grid">
+                    <div class="founder-photo">
+                        <!-- To use a headshot, replace the img below with:
+                             <img src="/images/lance.jpg" alt="Lance, founder of Four Eleven Systems" class="founder-photo-img"> -->
+                        <img src="/images/icon-dark.svg" alt="" width="64" height="64">
+                    </div>
+                    <div class="min-w-0 break-words">
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Who You'll Actually Be Working With</h2>
+                        <p class="text-slate-300 leading-relaxed mb-5">
+                            Four Eleven Systems is run by Lance, who spent over 15 years in enterprise data protection and infrastructure at companies including Dell, Commvault, Cohesity, and Pure Storage before starting Four Eleven Systems. He holds a BS in Electrical Engineering/Technology from Texas Tech University and is a multi-year VMware vExpert.
+                        </p>
+                        <ul class="cred-list" aria-label="Background">
+                            <li>15+ years in enterprise IT</li>
+                            <li>Dell</li>
+                            <li>Commvault</li>
+                            <li>Cohesity</li>
+                            <li>Pure Storage</li>
+                            <li>VMware vExpert</li>
+                            <li>Texas Tech, BS EET</li>
+                        </ul>
+                        <p class="text-slate-300 leading-relaxed">
+                            When you call, you are talking directly to the person doing the work, not a help desk queue. <a href="/about.html#founder" class="text-gold-400 hover:text-gold-300 transition underline">Read Lance's full background</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- Why Us / Advantage -->
     <section id="advantage" class="py-24 bg-navy-light relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
@@ -788,27 +824,6 @@
         </div>
     </section>
 
-    <!-- Founder Section -->
-    <section id="founder" class="py-20 bg-light-gray border-light-t">
-        <div class="max-w-4xl mx-auto px-6">
-            <div class="glass-card p-8 md:p-10 rounded-2xl">
-                <div class="flex flex-col sm:flex-row items-start">
-                    <div class="founder-icon w-12 h-12 rounded-lg bg-gold-400/20 text-gold-400 flex items-center justify-center mr-5 flex-shrink-0">
-                        <i data-lucide="user" class="w-6 h-6"></i>
-                    </div>
-                    <div class="min-w-0 break-words">
-                        <h3 class="text-xl font-bold text-white mb-3">Who You'll Actually Be Working With</h3>
-                        <p class="text-slate-400 leading-relaxed mb-4">
-                            Four Eleven Systems is run by Lance, who spent over 15 years in enterprise data protection and infrastructure at companies including Dell, Commvault, Cohesity, and Pure Storage before starting Four Eleven Systems. He holds a BS in Electrical Engineering/Technology from Texas Tech University and is a multi-year VMware vExpert.
-                        </p>
-                        <p class="text-slate-400 leading-relaxed">
-                            When you call, you are talking directly to the person doing the work, not a help desk queue. <a href="/about.html#founder" class="text-gold-400 hover:text-gold-300 transition underline">Read Lance's full background</a>.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Contact Section -->
     <section id="contact" class="py-24 bg-light">
@@ -902,6 +917,8 @@
     </section>
 
     <!-- Footer -->
+    </main>
+
     <footer class="py-12 bg-navy-dark border-t border-slate-800 text-center">
         <div class="max-w-7xl mx-auto px-6">
             <a href="#top" class="flex items-center justify-center space-x-2 mb-6 group transition-opacity hover:opacity-90">
@@ -909,7 +926,7 @@
             </a>
             <p class="text-xs uppercase tracking-widest text-gold-400/80 mb-3">Straightforward IT for Small Business</p>
             <p class="text-slate-500 text-sm">© 2026 Four Eleven Systems LLC. All rights reserved.</p>
-            <nav class="flex flex-wrap justify-center mt-6 text-slate-500 text-xs uppercase tracking-widest" style="gap: 0.75rem 1.5rem;">
+            <nav aria-label="Footer" class="flex flex-wrap justify-center mt-6 text-slate-500 text-xs uppercase tracking-widest" style="gap: 0.75rem 1.5rem;">
                 <a href="https://maps.google.com/?cid=3796654899728026703" target="_blank" rel="noopener" class="hover:text-gold-400 transition">Google Business Profile</a>
                 <a href="/privacy.html" class="hover:text-gold-400 transition">Privacy Policy</a>
                 <a href="/terms.html" class="hover:text-gold-400 transition">Terms of Service</a>
@@ -957,6 +974,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             const emailText = document.getElementById('emailText');
             if (emailText) emailText.textContent = `${_cuser}@${_cdomain}`;
+            const emailBtn = document.querySelector('button[onclick="handleEmailClick()"]');
+            if (emailBtn) emailBtn.setAttribute('aria-label', `Email ${_cuser}@${_cdomain}`);
         });
 
         // --- INTERACTIVE SERVICE AREA MAP LOGIC (CONCENTRIC RING GLOW) ---

@@ -11,6 +11,34 @@ document.addEventListener("DOMContentLoaded", () => {
         window.lucide.createIcons();
     }
 
+    // Desktop Services dropdown: opens on hover (CSS) and on click/Enter/Space for keyboard users
+    const servicesBtn = document.getElementById("servicesMenuBtn");
+    const servicesWrap = servicesBtn ? servicesBtn.closest(".nav-dropdown") : null;
+    if (servicesBtn && servicesWrap && !servicesWrap.dataset.bound) {
+        servicesWrap.dataset.bound = "1";
+        const setOpen = (open) => {
+            servicesWrap.classList.toggle("open", open);
+            servicesBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+        servicesBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            setOpen(!servicesWrap.classList.contains("open"));
+        });
+        servicesWrap.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && servicesWrap.classList.contains("open")) {
+                setOpen(false);
+                servicesBtn.focus();
+            }
+        });
+        // Close when focus or a click moves outside the dropdown
+        servicesWrap.addEventListener("focusout", (e) => {
+            if (!servicesWrap.contains(e.relatedTarget)) setOpen(false);
+        });
+        document.addEventListener("click", (e) => {
+            if (!servicesWrap.contains(e.target)) setOpen(false);
+        });
+    }
+
     // Mobile menu: open/close, Escape to close, focus handling
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const closeMenuBtn = document.getElementById("closeMenuBtn");
