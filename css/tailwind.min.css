@@ -1692,10 +1692,10 @@ footer nav a { display: inline-block; padding: 0.75rem 0.25rem; }
 .text-gold-dark { color: #7A5C0F; }
 /* Home hero: proof panel beside the headline on large screens */
 .hero-grid { display: grid; gap: 3rem; align-items: center; }
-.hero-panel { display: none; }
+.hero-panel { background: #181B1A; border: 1px solid #2A2E2C; border-top: 4px solid #DAAF37; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6); }
 @media (width >= 64rem) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) 24rem; }
-  .hero-panel { display: block; background: #181B1A; border: 1px solid #2A2E2C; border-top: 4px solid #DAAF37; border-radius: 1rem; padding: 2rem; box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6); }
+  .hero-panel { padding: 2rem; }
 }
 .hero-panel-label { font-family: var(--font-mono); font-size: 0.8rem; color: #DAAF37; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem; }
 .hero-panel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
@@ -1703,3 +1703,17 @@ footer nav a { display: inline-block; padding: 0.75rem 0.25rem; }
 .hero-panel-icon { width: 1.25rem; height: 1.25rem; color: #DAAF37; flex-shrink: 0; margin-top: 0.15rem; }
 .hero-panel-list strong { display: block; color: #FFFFFF; font-weight: 700; margin-bottom: 0.15rem; }
 .hero-panel-list span { display: block; color: #B9BCB7; font-size: 0.9rem; line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+/* Home service cards: the whole card opens the service page */
+.svc-card { position: relative; cursor: pointer; }
+.svc-card .card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+.svc-card .card-link:focus-visible { outline: none; }
+.svc-card:has(.card-link:focus-visible) { outline: 2px solid #DAAF37; outline-offset: 3px; }
+.founder-panel-dark { background: #101211; }
+/* Home hero on phones: keep the main button on the first screen */
+@media (width < 48rem) {
+  .hero-home { padding-top: 6.5rem; }
+  .hero-home .hero-eyebrow { font-size: 0.75rem; }
+  .hero-home .hero-intro { margin-bottom: 2rem; }
+}
+@media (width >= 40rem) { .sm\:text-lg { font-size: var(--text-lg); line-height: var(--tw-leading, var(--text-lg--line-height)); } }
