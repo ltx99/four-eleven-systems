@@ -14,6 +14,7 @@
 - [Cybersecurity & Compliance](https://fourelevensystems.com/services/cybersecurity.html): Endpoint detection and response, security monitoring, and compliance alignment.
 - [Backup & Disaster Recovery](https://fourelevensystems.com/services/backup-disaster-recovery.html): Image-based backups with tested restores.
 - [Cloud & Modern Workplace](https://fourelevensystems.com/services/cloud-infrastructure.html): Cloud infrastructure, Microsoft 365, and Google Workspace management.
+- [AI Setup & Training](https://fourelevensystems.com/services/ai.html): Fixed-price AI projects for small businesses: data safety review, staff training, workflow automation, and Copilot/Gemini readiness. Separate from monthly IT plans.
 
 ## About
 
