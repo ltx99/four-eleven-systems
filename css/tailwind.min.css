@@ -1668,8 +1668,6 @@
   .md\:py-20 { padding-block: calc(var(--spacing) * 20); }
   .md\:p-12 { padding: calc(var(--spacing) * 12); }
 }
-/* Keep the hover labels in the tech strip from widening the page on phones */
-#tech { overflow: hidden; }
 /* Long email addresses wrap instead of running off narrow screens */
 a[href^="mailto:"] { overflow-wrap: anywhere; }
 .italic { font-style: italic; }
