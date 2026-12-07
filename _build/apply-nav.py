@@ -35,6 +35,7 @@ PAGES = [
     "services/cybersecurity.html",
     "services/cloud-infrastructure.html",
     "services/managed-it.html",
+    "services/ai.html",
 ]
 
 START_MARKER = "<!-- NAV:START (do not hand-edit below — edit _build/nav-fragment.html and run _build/apply-nav.py) -->"
